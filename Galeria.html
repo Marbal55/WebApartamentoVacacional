@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | VistasAltea Luxury Rental</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="Inicio.html" class="logo">VistasAltea</a>
+            <ul class="nav-links">
+                <li><a href="Inicio.html" data-i18n="nav-home">Inicio</a></li>
+                <li><a href="Nosotros.html" data-i18n="nav-apt">El Apartamento</a></li>
+                <li><a href="Galeria.html" class="active" data-i18n="nav-gallery">Galería</a></li>
+                <li><a href="Contacto.html" class="btn-nav" data-i18n="nav-contact">Reservar</a></li>
+            </ul>
+            <div class="nav-tools">
+                <div class="lang-selector-wrapper">
+                    <div class="current-lang">
+                        <img id="active-flag" src="https://flagcdn.com/w80/es.png" alt="Idioma" width="28" height="28">
+                    </div>
+
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('es')">
+                            <img src="https://flagcdn.com/w40/es.png" alt="ES">
+                            <span>Español</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <img src="https://flagcdn.com/w40/fr.png" alt="FR">
+                            <span>Français</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('de')">
+                            <img src="https://flagcdn.com/w40/de.png" alt="DE">
+                            <span>Deutsch</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="header-content">
+            <span class="tag" data-i18n="gallery-tag">Visualiza tu experiencia</span>
+            <h1 class="serif" data-i18n="gallery-h1">Galería Exclusiva</h1>
+        </div>
+    </header>
+
+    <main class="container section">
+        <div class="gallery-grid">
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200"
+                    alt="Salón Principal">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1548543604-a87c9909afec?auto=format&fit=crop&w=800"
+                    alt="Vistas Exterior">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&fit=crop&w=800"
+                    alt="Terraza Mediterránea">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800"
+                    alt="Dormitorio Master">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1512914890251-2f96a9b0bbe2?auto=format&fit=crop&w=1200"
+                    alt="Cocina de Diseño">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1507089947368-19c1da977531?auto=format&fit=crop&w=800"
+                    alt="Detalle Decoración">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content text-center">
+            <h2 class="logo">VistasAltea</h2>
+            <p>© 2026 VistasAltea Luxury Rental. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Script.js"></script>
+</body>
+
+</html>

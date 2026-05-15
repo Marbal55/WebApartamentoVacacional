@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Apartamento | VistasAltea Luxury Rental</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="Inicio.html" class="logo">VistasAltea</a>
+            <ul class="nav-links">
+                <li><a href="Inicio.html" data-i18n="nav-home">Inicio</a></li>
+                <li><a href="Nosotros.html" class="active" data-i18n="nav-apt">El Apartamento</a></li>
+                <li><a href="Galeria.html" data-i18n="nav-gallery">Galería</a></li>
+                <li><a href="Contacto.html" class="btn-nav" data-i18n="nav-contact">Reservar</a></li>
+            </ul>
+            <div class="nav-tools">
+                <div class="lang-selector-wrapper">
+                    <div class="current-lang">
+                        <img id="active-flag" src="https://flagcdn.com/w80/es.png" alt="Idioma" width="28" height="28">
+                    </div>
+
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('es')">
+                            <img src="https://flagcdn.com/w40/es.png" alt="ES">
+                            <span>Español</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <img src="https://flagcdn.com/w40/fr.png" alt="FR">
+                            <span>Français</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('de')">
+                            <img src="https://flagcdn.com/w40/de.png" alt="DE">
+                            <span>Deutsch</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="header-content">
+            <span class="tag" data-i18n="apt-tag">Interiores & Confort</span>
+            <h1 class="serif" data-i18n="apt-h1">Tu refugio de diseño</h1>
+        </div>
+    </header>
+
+    <main class="container section">
+        <div class="apt-grid">
+            <div class="apt-description">
+                <h2 class="serif" data-i18n="apt-h2">Equipación 5 estrellas para una estancia inolvidable.</h2>
+                <p data-i18n="apt-p1">Cada rincón de VistasAltea ha sido proyectado para ofrecer una experiencia
+                    sensorial completa. Desde la elección de los materiales nobles como la madera natural y el lino,
+                    hasta la integración de la última tecnología en climatización y sonido.</p>
+                <p data-i18n="apt-p2">El apartamento cuenta con una distribución abierta que permite que la luz del
+                    Mediterráneo inunde todas las estancias, creando una atmósfera de paz y exclusividad difícil de
+                    encontrar.</p>
+
+                <ul class="amenities-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-1">Camas King Size Premium</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-2">Cocina Gourmet Equipada</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-3">Climatización Inteligente</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-4">WIFI 6 de Alta Velocidad</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-5">Smart TV con Streaming</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="l-6">Amenities de Baño Orgánicos</span></li>
+                </ul>
+            </div>
+
+            <aside class="apt-sidebar">
+                <div class="spec-card">
+                    <h3 data-i18n="side-h">Especificaciones</h3>
+                    <div class="spec-item">
+                        <span data-i18n="s1">Capacidad</span>
+                        <strong>4 Huéspedes</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span data-i18n="s2">Superficie</span>
+                        <strong>95 m²</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span data-i18n="s3">Dormitorios</span>
+                        <strong>2</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span data-i18n="s4">Baños</span>
+                        <strong>2</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span data-i18n="s5">Ubicación</span>
+                        <strong data-i18n="s5-v">Casco Antiguo</strong>
+                    </div>
+                    <a href="Contacto.html" class="btn-gold btn-full" data-i18n="btn-book">Reservar Ahora</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content text-center">
+            <h2 class="logo">VistasAltea</h2>
+            <p>© 2026 VistasAltea Luxury Rental. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Script.js"></script>
+</body>
+
+</html>
