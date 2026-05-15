@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VistasAltea | Exclusive Mediterranean Rental</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body class="is-loading">
+
+    <div id="language-overlay" class="overlay">
+        <div class="overlay-content">
+            <h1 class="logo-splash">VistasAltea</h1>
+            <p>Select your language / Selecciona tu idioma</p>
+            <div class="lang-grid">
+                <button onclick="changeLanguage('es')"><span>🇪🇸</span> Español</button>
+                <button onclick="changeLanguage('en')"><span>🇬🇧</span> English</button>
+                <button onclick="changeLanguage('fr')"><span>🇫🇷</span> Français</button>
+                <button onclick="changeLanguage('de')"><span>🇩🇪</span> Deutsch</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="Inicio.html" class="logo">VistasAltea</a>
+            <ul class="nav-links">
+                <li><a href="Inicio.html" class="active" data-i18n="nav-home">Inicio</a></li>
+                <li><a href="Nosotros.html" data-i18n="nav-apt">El Apartamento</a></li>
+                <li><a href="Galeria.html" data-i18n="nav-gallery">Galería</a></li>
+                <li><a href="Contacto.html" class="btn-nav" data-i18n="nav-contact">Reservar</a></li>
+            </ul>
+            <div class="nav-tools">
+                <div class="lang-selector-wrapper">
+                    <div class="current-lang">
+                        <img id="active-flag" src="https://flagcdn.com/w80/es.png" alt="Idioma" width="28" height="28">
+                    </div>
+
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('es')">
+                            <img src="https://flagcdn.com/w40/es.png" alt="ES">
+                            <span>Español</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <img src="https://flagcdn.com/w40/fr.png" alt="FR">
+                            <span>Français</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('de')">
+                            <img src="https://flagcdn.com/w40/de.png" alt="DE">
+                            <span>Deutsch</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-i18n="hero-title">El amanecer que mereces</h1>
+            <p data-i18n="hero-subtitle">Lujo y serenidad en el corazón de la joya de la Costa Blanca.</p>
+            <div class="hero-btns">
+                <a href="Contacto.html" class="btn-gold" data-i18n="btn-book">Consultar Disponibilidad</a>
+                <a href="Nosotros.html" class="btn-outline" data-i18n="btn-info">Ver Detalles</a>
+            </div>
+        </div>
+        <a href="#welcome" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+    </header>
+
+    <section id="welcome" class="section container">
+        <div class="welcome-grid">
+            <div class="welcome-text">
+                <span class="tag" data-i18n="tag-location">Ubicación Insuperable</span>
+                <h2 class="serif" data-i18n="intro-h">Altea no se visita, se siente.</h2>
+                <p data-i18n="intro-p">Desde nuestro balcón, el Mediterráneo es tu cuadro privado. Estás a pasos de las
+                    cúpulas azules y el alma bohemia del pueblo. Un refugio diseñado para quienes buscan algo más que un
+                    simple alojamiento.</p>
+                <div class="features-mini">
+                    <div class="f-item"><i class="fas fa-eye"></i> <span data-i18n="mini-1">Vistas 360º</span></div>
+                    <div class="f-item"><i class="fas fa-walking"></i> <span data-i18n="mini-2">Casco Antiguo</span>
+                    </div>
+                    <div class="f-item"><i class="fas fa-wifi"></i> <span data-i18n="mini-3">Fibra Óptica</span></div>
+                </div>
+            </div>
+            <div class="welcome-img">
+                <img src="https://images.unsplash.com/photo-1548543604-a87c9909afec?auto=format&fit=crop&w=800"
+                    alt="Vistas de Altea">
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-sand">
+        <div class="container text-center">
+            <h2 class="serif" data-i18n="test-h">Lo que dicen nuestros huéspedes</h2>
+            <div class="testimonial-slider">
+                <div class="quote">
+                    <p data-i18n="q1">"Una experiencia inolvidable. Las vistas son mejores que en las fotos y la
+                        atención fue impecable."</p>
+                    <cite>- Sophie M. (París)</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2 class="logo">VistasAltea</h2>
+                <p data-i18n="footer-desc">Exclusividad y confort en el Mediterráneo.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="f-links-h">Enlaces</h4>
+                <ul>
+                    <li><a href="Nosotros.html" data-i18n="nav-apt">El Apartamento</a></li>
+                    <li><a href="Galeria.html" data-i18n="nav-gallery">Galería</a></li>
+                    <li><a href="Contacto.html" data-i18n="nav-contact">Reserva</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4 data-i18n="f-social-h">Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 VistasAltea - Luxury Rentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34600000000" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="Script.js"></script>
+</body>
+
+</html>
