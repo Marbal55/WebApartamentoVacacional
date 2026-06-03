@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva | VistasAltea</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --white-off: #ffffff;
+            --sand: #f4f1ea;
+            --dark: #2c2c2c;
+            --grey: #666;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Montserrat', sans-serif;
+            --dark-blue: #1A2E40;
+            --med-blue: #2B4C6F;
+            --white: #FFFFFF;
+            --gold: #ffbc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white-off);
+        }
+
+        .es,
+        .en,
+        .fr,
+        .de {
+            display: none !important;
+        }
+
+        body[data-lang="es"] .es,
+        body[data-lang="en"] .en,
+        body[data-lang="fr"] .fr,
+        body[data-lang="de"] .de {
+            display: inline-block !important;
+        }
+
+        body[data-lang="es"] div.es,
+        body[data-lang="es"] p.es,
+        body[data-lang="es"] h1.es,
+        body[data-lang="es"] h3.es,
+        body[data-lang="es"] span.es {
+            display: block !important;
+        }
+
+        body[data-lang="en"] div.en,
+        body[data-lang="en"] p.en,
+        body[data-lang="en"] h1.en,
+        body[data-lang="en"] h3.en,
+        body[data-lang="en"] span.en {
+            display: block !important;
+        }
+
+        body[data-lang="fr"] div.fr,
+        body[data-lang="fr"] p.fr,
+        body[data-lang="fr"] h1.fr,
+        body[data-lang="fr"] h3.fr,
+        body[data-lang="fr"] span.fr {
+            display: block !important;
+        }
+
+        body[data-lang="de"] div.de,
+        body[data-lang="de"] p.de,
+        body[data-lang="de"] h1.de,
+        body[data-lang="de"] h3.de,
+        body[data-lang="de"] span.de {
+            display: block !important;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a.active {
+            color: var(--med-blue);
+            font-weight: 600;
+        }
+
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .lang-current {
+            padding: 8px 12px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .lang-options {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--white);
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            z-index: 2000;
+            min-width: 140px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-options div {
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .lang-options div:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .lang-dropdown:hover .lang-options {
+            display: block;
+        }
+
+        .flag-img {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-header {
+            padding: 160px 0 60px;
+            background: var(--sand);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-family: var(--serif);
+            font-size: 3rem;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .map-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .map-container iframe {
+            display: block;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .detail-block {
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-block.with-separator {
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .detail-block h3 {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+
+        .detail-block p {
+            color: var(--grey);
+            font-size: 0.95rem;
+        }
+
+        .detail-block i {
+            margin-right: 8px;
+            color: var(--med-blue);
+        }
+
+        .card-contacto {
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-contacto h4 {
+            margin: 0 0 10px 0;
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            color: #333;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-reserva-directa {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-wsp {
+            background-color: #25d366;
+            color: white !important;
+        }
+
+        .btn-wsp:hover {
+            background-color: #20ba5a;
+        }
+
+        .btn-tel {
+            background-color: #f4f4f4;
+            color: #333 !important;
+            border: 1px solid #ddd;
+        }
+
+        .btn-tel:hover {
+            background-color: #eaeaea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 40px;
+            background: var(--sand);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        .reviews-section {
+            margin: 60px 0;
+        }
+
+        .reviews-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-blue);
+        }
+
+        .review-slider {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .review-slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transition: all 1s ease;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        .review-slide img {
+            width: 500px;
+            max-width: 90vw;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .review-slide.center {
+            opacity: 1;
+            z-index: 5;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+
+        .review-slide.left {
+            opacity: 0.6;
+            z-index: 4;
+            transform: translate(-170%, -50%) scale(0.75);
+        }
+
+
+        .review-slide.right {
+            opacity: 0.6;
+            z-index: 4;
+            transform: translate(70%, -50%) scale(0.75);
+        }
+
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 30px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body data-lang="es">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">VistasAltea</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><span class="es">Inicio</span><span class="en">Home</span><span
+                            class="fr">Accueil</span><span class="de">Startseite</span></a></li>
+                <li><a href="galeria.html"><span class="es">Galería</span><span class="en">Gallery</span><span
+                            class="fr">Galerie</span><span class="de">Galerie</span></a></li>
+                <li><a href="apartamento.html"><span class="es">El Apartamento</span><span class="en">The
+                            Apartment</span><span class="fr">L'Appartement</span><span class="de">Die Wohnung</span></a>
+                </li>
+                <li><a href="entorno.html">
+                        <span class="es">El Entorno</span><span class="en">The Environment</span><span
+                            class="fr">L'Environnement</span><span class="de">Die Umgebung</span>
+                    </a></li>
+                <li><a href="reserva.html" class="active"><span class="es">Reserva</span><span
+                            class="en">Booking</span><span class="fr">Réservation</span><span
+                            class="de">Buchung</span></a></li>
+            </ul>
+
+            <div class="lang-dropdown">
+                <div class="lang-current" id="current-lang-btn">
+                    <img src="https://flagcdn.com/w40/es.png" class="flag-img" alt="ES"> <span>ES</span> <i
+                        class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                </div>
+                <div class="lang-options">
+                    <div onclick="setLanguage('es')"><img src="https://flagcdn.com/w40/es.png" class="flag-img"
+                            alt="ES"> ES</div>
+                    <div onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" class="flag-img"
+                            alt="EN"> EN</div>
+                    <div onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" class="flag-img"
+                            alt="FR"> FR</div>
+                    <div onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" class="flag-img"
+                            alt="DE"> DE</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="es">Reserva</h1>
+        <h1 class="en">Booking</h1>
+        <h1 class="fr">Réservation</h1>
+        <h1 class="de">Buchung</h1>
+    </header>
+
+    <div class="container">
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1562.041695778841!2d-0.0135894!3d38.6240243!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd621dc37af72e27%3A0xc6cb591a5467ae58!2sCarrer%20Freu%2C%2003590%20Altea%2C%20Alicante!5e0!3m2!1ses!2ses!4v1717420000000!5m2!1ses!2ses"
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <section class="reviews-section">
+
+
+
+        </section>
+
+        <div class="contact-grid">
+            <div class="contact-details">
+                <div class="detail-block with-separator">
+                    <h3>
+                        <span class="es">Dirección</span>
+                        <span class="en">Address</span>
+                        <span class="fr">Adresse</span>
+                        <span class="de">Adresse</span>
+                    </h3>
+                    <p>Carrer Freu, Pueblo Mascarat, 03590 Altea, Alicante, España</p>
+                </div>
+                <div class="detail-block">
+                    <h3>
+                        <span class="es">Email</span>
+                        <span class="en">Email</span>
+                        <span class="fr">Email</span>
+                        <span class="de">E-Mail</span>
+                    </h3>
+                    <p><i class="fas fa-envelope"></i> valverde206@hotmail.com</p>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+
+                <div class="card-contacto">
+                    <h4>María</h4>
+                    <p style="margin:0; font-family:'Montserrat'; font-size:0.9rem; color:#666;">
+                        <span class="es"><i class="fas fa-calendar-check"></i> Gestión de Reservas</span>
+                        <span class="en"><i class="fas fa-calendar-check"></i> Booking Management</span>
+                        <span class="fr"><i class="fas fa-calendar-check"></i> Gestion des Réservations</span>
+                        <span class="de"><i class="fas fa-calendar-check"></i> Buchungsverwaltung</span>
+                    </p>
+                    <div class="btn-container">
+                        <a href="tel:+34649944579" class="btn-reserva-directa btn-tel"><i class="fas fa-phone"></i> +34
+                            649 94 45 79</a>
+                        <a href="https://wa.me/34649944579?text=Hola%20Mar%C3%ADa,%20vengo%20de%20la%20web%20VistasAltea%20y%20me%20gustar%C3%ADa%20consultar%20disponibilidad."
+                            target="_blank" rel="noopener noreferrer" class="btn-reserva-directa btn-wsp"><i
+                                class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="card-contacto">
+                    <h4>Amparo</h4>
+                    <p style="margin:0; font-family:'Montserrat'; font-size:0.9rem; color:#666;">
+                        <span class="es"><i class="fas fa-calendar-check"></i> Gestión de Reservas</span>
+                        <span class="en"><i class="fas fa-calendar-check"></i> Booking Management</span>
+                        <span class="fr"><i class="fas fa-calendar-check"></i> Gestion des Réservations</span>
+                        <span class="de"><i class="fas fa-calendar-check"></i> Buchungsverwaltung</span>
+                    </p>
+                    <div class="btn-container">
+                        <a href="tel:+34647490302" class="btn-reserva-directa btn-tel"><i class="fas fa-phone"></i> +34
+                            647 49 03 02</a>
+                        <a href="https://wa.me/34647490302?text=Hola%20Amparo,%20vengo%20de%20la%20web%20VistasAltea%20y%20me%20gustar%C3%ADa%20consultar%20disponibilidad."
+                            target="_blank" rel="noopener noreferrer" class="btn-reserva-directa btn-wsp"><i
+                                class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <h2 class="reviews-title">
+        <span class="es">Opiniones de nuestros huéspedes</span>
+        <span class="en">Guest Reviews</span>
+        <span class="fr">Avis de nos clients</span>
+        <span class="de">Bewertungen unserer Gäste</span>
+    </h2>
+
+    <div class="review-slider" id="reviewSlider">
+
+        <div class="review-slide">
+            <img src="imagenes/reseña1.png" alt="Reseña 1">
+        </div>
+
+        <div class="review-slide">
+            <img src="imagenes/reseña2.png" alt="Reseña 2">
+        </div>
+
+        <div class="review-slide">
+            <img src="imagenes/reseña3.png" alt="Reseña 3">
+        </div>
+
+        <div class="review-slide">
+            <img src="imagenes/reseña4.png" alt="Reseña 4">
+        </div>
+
+        <div class="review-slide">
+            <img src="imagenes/reseña5.png" alt="Reseña 5">
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
+                    class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const flagSources = {
+            es: 'https://flagcdn.com/w40/es.png',
+            en: 'https://flagcdn.com/w40/gb.png',
+            fr: 'https://flagcdn.com/w40/fr.png',
+            de: 'https://flagcdn.com/w40/de.png'
+        };
+
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            localStorage.setItem('preferred-lang', lang);
+
+            const upperLang = lang.toUpperCase();
+            const btn = document.getElementById('current-lang-btn');
+            if (btn) {
+                btn.innerHTML = `
+                    <img src="${flagSources[lang]}" class="flag-img" alt="${upperLang}"> 
+                    <span>${upperLang}</span> 
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                `;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem('preferred-lang') || 'es';
+            setLanguage(savedLang);
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const slides = document.querySelectorAll('.review-slide');
+            const slider = document.getElementById('reviewSlider');
+
+            let current = 0;
+            let interval;
+
+            function updateCarousel() {
+
+                slides.forEach(slide => {
+                    slide.classList.remove('left', 'center', 'right');
+                });
+
+                const prev =
+                    (current - 1 + slides.length) % slides.length;
+
+                const next =
+                    (current + 1) % slides.length;
+
+                slides[current].classList.add('center');
+                slides[prev].classList.add('left');
+                slides[next].classList.add('right');
+            }
+
+            function nextSlide() {
+                current = (current + 1) % slides.length;
+                updateCarousel();
+            }
+
+            function startCarousel() {
+                interval = setInterval(nextSlide, 4000);
+            }
+
+            function stopCarousel() {
+                clearInterval(interval);
+            }
+
+            updateCarousel();
+            startCarousel();
+
+            slider.addEventListener('mouseenter', stopCarousel);
+            slider.addEventListener('mouseleave', startCarousel);
+
+        });
+    </script>
+</body>
+
+</html>

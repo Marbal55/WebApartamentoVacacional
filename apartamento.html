@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Apartamento | VistasAltea</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --white-off: #ffffff;
+            --sand: #f4f1ea;
+            --dark: #2c2c2c;
+            --grey: #666;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Montserrat', sans-serif;
+            --dark-blue: #1A2E40;
+            --med-blue: #2B4C6F;
+            --white: #FFFFFF;
+            --gold: #ffbc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white-off);
+        }
+
+        /* --- CONTROL ESTRICTO DE IDIOMAS --- */
+        .es,
+        .en,
+        .fr,
+        .de {
+            display: none !important;
+        }
+
+        body[data-lang="es"] .es,
+        body[data-lang="en"] .en,
+        body[data-lang="fr"] .fr,
+        body[data-lang="de"] .de {
+            display: inline-block !important;
+        }
+
+        body[data-lang="es"] div.es,
+        body[data-lang="es"] p.es,
+        body[data-lang="es"] h1.es,
+        body[data-lang="es"] h3.es,
+        body[data-lang="es"] h2.es,
+        body[data-lang="es"] h4.es,
+        body[data-lang="es"] span.es,
+        body[data-lang="es"] section.es {
+            display: block !important;
+        }
+
+        body[data-lang="en"] div.en,
+        body[data-lang="en"] p.en,
+        body[data-lang="en"] h1.en,
+        body[data-lang="en"] h3.en,
+        body[data-lang="en"] h2.en,
+        body[data-lang="en"] h4.en,
+        body[data-lang="en"] span.en,
+        body[data-lang="en"] section.en {
+            display: block !important;
+        }
+
+        body[data-lang="fr"] div.fr,
+        body[data-lang="fr"] p.fr,
+        body[data-lang="fr"] h1.fr,
+        body[data-lang="fr"] h3.fr,
+        body[data-lang="fr"] h2.fr,
+        body[data-lang="fr"] h4.fr,
+        body[data-lang="fr"] span.fr,
+        body[data-lang="fr"] section.fr {
+            display: block !important;
+        }
+
+        body[data-lang="de"] div.de,
+        body[data-lang="de"] p.de,
+        body[data-lang="de"] h1.de,
+        body[data-lang="de"] h3.de,
+        body[data-lang="de"] h2.de,
+        body[data-lang="de"] h4.de,
+        body[data-lang="de"] span.de,
+        body[data-lang="de"] section.de {
+            display: block !important;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a.active {
+            color: var(--med-blue);
+            font-weight: 600;
+        }
+
+        /* --- SELECTOR DE IDIOMAS DESPLEGABLE --- */
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .lang-current {
+            padding: 8px 12px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .lang-options {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--white);
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            z-index: 2000;
+            min-width: 140px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-options div {
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .lang-options div:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .lang-dropdown:hover .lang-options {
+            display: block;
+        }
+
+        .flag-img {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- DISEÑO HERO "EL APARTAMENTO" --- */
+        .apt-hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('imagenes/1.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .apt-hero h1 {
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL Y CUADRÍCULA --- */
+        .apt-container {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .quick-specs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .spec-card {
+            background: var(--white);
+            padding: 22px 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-color: var(--gold);
+        }
+
+        .spec-card i {
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .spec-card p {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            margin: 0;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .spec-card small {
+            font-weight: 400;
+            color: #777;
+            display: block;
+            margin-top: 3px;
+            font-size: 0.75rem;
+        }
+
+        .apt-section {
+            margin-bottom: 50px;
+        }
+
+        .apt-section h2 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #111;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .apt-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .apt-section p {
+            font-family: var(--sans);
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- EQUIPAMIENTO Y COMODIDADES --- */
+        .equipment-block {
+            margin-top: 35px;
+        }
+
+        .equipment-block h4 {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--white);
+            border: 1px solid #eee;
+            padding: 14px 18px;
+            border-radius: 4px;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            color: #444;
+            transition: border-color 0.2s;
+        }
+
+        .amenity-item:hover {
+            border-color: var(--gold);
+        }
+
+        .amenity-item i {
+            color: var(--gold);
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+        }
+
+        /* --- BARRA LATERAL (NORMAS) --- */
+        .sidebar-wrapper {
+            height: 100%;
+        }
+
+        .sidebar-card {
+            background: #fafafa;
+            padding: 35px 30px;
+            border-radius: 4px;
+            border: 1px solid #eaeaea;
+            border-top: 3px solid var(--gold);
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card h3 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #111;
+            font-weight: 400;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .rule-item i {
+            font-size: 1.1rem;
+            color: #2ecc71;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        .footer-bottom {
+            text-align: center;
+            padding: 40px;
+            background: var(--sand);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        /* --- BOTÓN WHATSAPP XL CON ZOOM DE LOGO --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            /* Tamaño más grande */
+            height: 70px;
+            /* Tamaño más grande */
+            z-index: 2000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Importante para que el zoom de la imagen no se salga del círculo */
+            transition: transform 0.3s ease;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+            background-color: #25d366;
+            /* Fondo verde de seguridad por si la imagen tarda en cargar */
+
+            /* Animación de pulso */
+            animation: whatsapp-pulse 2s infinite;
+        }
+
+        .whatsapp-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.2);
+            /* Amplía el logo para que ocupe más espacio en el círculo */
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animación de pulso más llamativa para el tamaño grande */
+        @keyframes whatsapp-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Ajuste para móviles: un poco más manejable pero aún visible */
+        @media (max-width: 768px) {
+            .whatsapp-btn {
+                bottom: 25px;
+                right: 25px;
+                width: 62px;
+                height: 62px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .quick-specs {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .apt-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 30px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .quick-specs {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body data-lang="es">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">VistasAltea</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">
+                        <span class="es">Inicio</span><span class="en">Home</span><span class="fr">Accueil</span><span
+                            class="de">Startseite</span>
+                    </a></li>
+                <li><a href="galeria.html">
+                        <span class="es">Galería</span><span class="en">Gallery</span><span
+                            class="fr">Galerie</span><span class="de">Galerie</span>
+                    </a></li>
+                <li><a href="apartamento.html" class="active">
+                        <span class="es">El Apartamento</span><span class="en">The Apartment</span><span
+                            class="fr">L'Appartement</span><span class="de">Die Wohnung</span>
+                    </a></li>
+                <li><a href="entorno.html">
+                        <span class="es">El Entorno</span><span class="en">The Environment</span><span
+                            class="fr">L'Environnement</span><span class="de">Die Umgebung</span>
+                    </a></li>
+                <li><a href="reserva.html">
+                        <span class="es">Reserva</span><span class="en">Booking</span><span
+                            class="fr">Réservation</span><span class="de">Buchung</span>
+                    </a></li>
+            </ul>
+
+            <div class="lang-dropdown">
+                <div class="lang-current" id="current-lang-btn">
+                    <img src="https://flagcdn.com/w40/es.png" class="flag-img" alt="ES"> <span>ES</span> <i
+                        class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                </div>
+                <div class="lang-options">
+                    <div onclick="setLanguage('es')"><img src="https://flagcdn.com/w40/es.png" class="flag-img"
+                            alt="ES"> ES</div>
+                    <div onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" class="flag-img"
+                            alt="EN"> EN</div>
+                    <div onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" class="flag-img"
+                            alt="FR"> FR</div>
+                    <div onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" class="flag-img"
+                            alt="DE"> DE</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="apt-hero">
+        <h1 class="es">El Apartamento</h1>
+        <h1 class="en">The Apartment</h1>
+        <h1 class="fr">L'Appartement</h1>
+        <h1 class="de">Die Wohnung</h1>
+    </header>
+
+    <main class="apt-container">
+        <div>
+            <div class="quick-specs">
+                <div class="spec-card">
+                    <i class="fas fa-building"></i>
+                    <p class="es">Apartamento</p>
+                    <p class="en">Apartment</p>
+                    <p class="fr">Appartement</p>
+                    <p class="de">Wohnung</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-users"></i>
+                    <p class="es">Capacidad hasta 6</p>
+                    <p class="en">Capacity up to 6</p>
+                    <p class="fr">Capacité jusqu'à 6</p>
+                    <p class="de">Kapazität bis zu 6</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-ruler-combined"></i>
+                    <p>80 m²</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-door-open"></i>
+                    <p class="es">1 Habitación</p>
+                    <p class="en">1 Bedroom</p>
+                    <p class="fr">1 Chambre</p>
+                    <p class="de">1 Zimmer</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-bed"></i>
+                    <p class="es">Camas<br><small>1 doble + 2 supletorias</small></p>
+                    <p class="en">Beds<br><small>1 double + 2 extra</small></p>
+                    <p class="fr">Lits<br><small>1 double + 2 supp.</small></p>
+                    <p class="de">Betten<br><small>1 Doppel. + 2 Zusatzt.</small></p>
+                </div>
+            </div>
+
+            <section class="apt-section">
+                <h2 class="es">Lo que te va a encantar de la casa</h2>
+                <h2 class="en">What you will love about this place</h2>
+                <h2 class="fr">Ce que vous allez adorer dans cette maison</h2>
+                <h2 class="de">Was Sie an dieser Wohnung lieben werden</h2>
+
+                <p class="es">Es un apartamento con unas vistas de ensueño. Aunque es acogedor, cuenta con espacio
+                    suficiente para albergar hasta a 6 personas cómodamente. Dispone de una piscina comunitaria perfecta
+                    para refrescarse en los días más calurosos y su ubicación es fantástica: está muy cerca de la playa,
+                    de las zonas de ocio y de rutas naturales maravillosas.</p>
+                <p class="en">It is an apartment with dream views. Although cozy, it has enough space to comfortably
+                    accommodate up to 6 people. It features a communal pool perfect for cooling off on the warmest days,
+                    and its location is fantastic: very close to the beach, leisure areas, and wonderful natural routes.
+                </p>
+                <p class="fr">C'est un appartement avec des vues de rêve. Bien que douillet, il est assez spacieux para
+                    accueillir jusqu'à 6 personnes confortablement. Il dispose d'une piscine commune idéale pour se
+                    rafraîchir lors des journées les plus chaudes, et son emplacement est fantastique : très proche de
+                    la plage, des zones de loisirs et de magnifiques itinéraires naturels.</p>
+                <p class="de">Es ist eine Wohnung mit Traumblick. Obwohl sie gemütlich ist, bietet sie genügend Platz,
+                    um bis zu 6 Personen bequem zu beherbergen. Sie verfügt über einen Gemeinschaftspool, der sich
+                    perfekt zum Abkühlen an heißen Tagen eignet. Die Lage ist fantastisch: ganz in der Nähe des
+                    Strandes, der Freizeitmöglichkeiten und wunderschöner Naturrouten.</p>
+            </section>
+
+            <section class="apt-section">
+                <h2 class="es">Lo que te va a encantar del barrio</h2>
+                <h2 class="en">What you will love about the neighborhood</h2>
+                <h2 class="fr">Ce que vous allez adorer dans le quartier</h2>
+                <h2 class="de">Was Sie an der Nachbarschaft lieben werden</h2>
+
+                <p class="es">El barrio es tranquilo y muy agradable. A tan solo cinco minutos se encuentra el club
+                    náutico con sus restaurantes y lugares de ocio, un supermercado para el día a día y la playa a
+                    escasos 200 metros. Es una zona ideal para disfrutar de unas vacaciones relajadas.</p>
+                <p class="en">The neighborhood is quiet and very pleasant. Just five minutes away you will find the
+                    yacht club with its restaurants and leisure spots, a supermarket for your daily needs, and the beach
+                    just 200 meters away. It is an ideal area to enjoy a relaxing holiday.</p>
+                <p class="fr">Le quartier est calme et très agréable. À seulement cinq minutes, vous trouverez le club
+                    nautique avec ses restaurants et ses lieux de loisirs, un supermarché pour le quotidien et la plage
+                    à seulement 200 mètres. C'est un endroit idéal pour passer des vacances relaxantes.</p>
+                <p class="de">Die Nachbarschaft ist ruhig und sehr angenehm. Nur fünf Minuten entfernt finden Sie den
+                    Yachtclub mit seinen Restaurants und Freizeitmöglichkeiten, einen Supermarkt für den täglichen
+                    Bedarf und den Strand in nur 200 Metern Entfernung. Es ist eine ideale Gegend für einen entspannten
+                    Urlaub.</p>
+
+                <p style="margin-top: 25px;" class="es"><strong>¿Un motivo más para venir?</strong> Estamos en un
+                    entorno magnífico donde podrás disfrutar al mismo tiempo del sol, el mar y la montaña.</p>
+                <p style="margin-top: 25px;" class="en"><strong>One more reason to visit?</strong> We are in a
+                    magnificent setting where you can enjoy the sun, the sea, and the mountains all at the same time.
+                </p>
+                <p style="margin-top: 25px;" class="fr"><strong>Une raison de plus de venir ?</strong> Nous sommes dans
+                    un cadre magnifique où vous pourrez profiter en même temps du soleil, de la mer et de la montagne.
+                </p>
+                <p style="margin-top: 25px;" class="de"><strong>Ein weiterer Grund zu kommen?</strong> Wir befinden uns
+                    in einer herrlichen Umgebung, in der Sie Sonne, Meer und Berge gleichzeitig genießen können.</p>
+            </section>
+
+            <section class="apt-section">
+                <h2 class="es">Equipamiento</h2>
+                <h2 class="en">Amenities</h2>
+                <h2 class="fr">Équipements</h2>
+                <h2 class="de">Ausstattung</h2>
+
+                <div class="equipment-block">
+                    <h4 class="es">Nuestros básicos</h4>
+                    <h4 class="en">Our basics</h4>
+                    <h4 class="fr">Nos basiques</h4>
+                    <h4 class="de">Unsere Basics</h4>
+                    <div class="amenities-grid">
+                        <div class="amenity-item"><i class="fas fa-snowflake"></i> <span class="es">Nevera</span><span
+                                class="en">Fridge</span><span class="fr">Réfrigérateur</span><span
+                                class="de">Kühlschrank</span></div>
+                        <div class="amenity-item"><i class="fas fa-snowflake"></i> <span
+                                class="es">Congelador</span><span class="en">Freezer</span><span
+                                class="fr">Congélateur</span><span class="de">Gefrierschrank</span></div>
+                        <div class="amenity-item"><i class="fas fa-fire-burner"></i> <span class="es">Horno</span><span
+                                class="en">Oven</span><span class="fr">Four</span><span class="de">Ofen</span></div>
+                        <div class="amenity-item"><i class="fas fa-mug-hot"></i> <span class="es">Cafetera</span><span
+                                class="en">Coffee Maker</span><span class="fr">Cafetière</span><span
+                                class="de">Kaffeemaschine</span></div>
+                        <div class="amenity-item"><i class="fas fa-circle-dot"></i> <span
+                                class="es">Vitrocerámica</span><span class="en">Hob</span><span
+                                class="fr">Plaque</span><span class="de">Ceranfeld</span></div>
+                        <div class="amenity-item"><i class="fas fa-wave-square"></i> <span
+                                class="es">Microondas</span><span class="en">Microwave</span><span
+                                class="fr">Micro-ondes</span><span class="de">Mikrowelle</span></div>
+                        <div class="amenity-item"><i class="fas fa-temperature-high"></i> <span
+                                class="es">Calefacción</span><span class="en">Heating</span><span
+                                class="fr">Chauffage</span><span class="de">Heizung</span></div>
+                        <div class="amenity-item"><i class="fas fa-soap"></i> <span class="es">Lavavajillas</span><span
+                                class="en">Dishwasher</span><span class="fr">Lave-vaisselle</span><span
+                                class="de">Geschirrspüler</span></div>
+                        <div class="amenity-item"><i class="fas fa-tshirt"></i> <span class="es">Lavadora</span><span
+                                class="en">Washing Machine</span><span class="fr">Lave-linge</span><span
+                                class="de">Waschmaschine</span></div>
+                        <div class="amenity-item"><i class="fas fa-wind"></i> <span class="es">Secadora</span><span
+                                class="en">Dryer</span><span class="fr">Sèche-linge</span><span
+                                class="de">Wäschetrockner</span></div>
+                        <div class="amenity-item"><i class="fas fa-bath"></i> <span class="es">Bañera</span><span
+                                class="en">Bathtub</span><span class="fr">Baignoire</span><span
+                                class="de">Badewanne</span></div>
+                        <div class="amenity-item"><i class="fas fa-wheelchair"></i> <span class="es">Casa
+                                accesible</span><span class="en">Accessible house</span><span class="fr">Maison
+                                accessible</span><span class="de">Barrierefrei</span></div>
+                        <div class="amenity-item"><i class="fas fa-tv"></i> <span>TV</span></div>
+                        <div class="amenity-item"><i class="fas fa-wifi"></i> <span>WiFi</span></div>
+                    </div>
+                </div>
+
+                <div class="equipment-block">
+                    <h4 class="es">Equipamiento único</h4>
+                    <h4 class="en">Unique equipment</h4>
+                    <h4 class="fr">Équipement unique</h4>
+                    <h4 class="de">Einzigartige Ausstattung</h4>
+                    <div class="amenities-grid">
+                        <div class="amenity-item"><i class="fas fa-fan"></i> <span class="es">Aire
+                                Acondicionado</span><span class="en">Air Conditioning</span><span
+                                class="fr">Climatisation</span><span class="de">Klimaanlage</span></div>
+                        <div class="amenity-item"><i class="fas fa-elevator"></i> <span class="es">Ascensor</span><span
+                                class="en">Elevator</span><span class="fr">Ascenseur</span><span
+                                class="de">Aufzug</span></div>
+                        <div class="amenity-item"><i class="fas fa-square-parking"></i> <span class="es">Plaza
+                                aparcamiento privada</span><span class="en">Private parking space</span><span
+                                class="fr">Place de parking privée</span><span class="de">Privater Parkplatz</span>
+                        </div>
+                        <div class="amenity-item"><i class="fas fa-tree"></i> <span class="es">Jardín
+                                privado</span><span class="en">Private garden</span><span class="fr">Jardin
+                                privé</span><span class="de">Privater Garten</span></div>
+                        <div class="amenity-item"><i class="fas fa-sun"></i> <span class="es">Balcón /
+                                terraza</span><span class="en">Balcony / terrace</span><span class="fr">Balcon /
+                                terrasse</span><span class="de">Balkon / Terrasse</span></div>
+                        <div class="amenity-item"><i class="fas fa-water"></i> <span class="es">Piscina</span><span
+                                class="en">Swimming pool</span><span class="fr">Piscine</span><span
+                                class="de">Schwimmbad</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="sidebar-wrapper">
+            <div class="sidebar-card">
+                <h3 class="es">Reglas de casa</h3>
+                <h3 class="en">House rules</h3>
+                <h3 class="fr">Règlement intérieur</h3>
+                <h3 class="de">Hausregeln</h3>
+                <div class="rule-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <p class="es">Niños bienvenidos</p>
+                        <p class="en">Children welcome</p>
+                        <p class="fr">Enfants bienvenus</p>
+                        <p class="de">Kinder willkommen</p>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <p class="es">Animales bienvenidos</p>
+                        <p class="en">Pets welcome</p>
+                        <p class="fr">Animaux bienvenus</p>
+                        <p class="de">Haustiere willkommen</p>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <p class="es">Fumadores bienvenidos</p>
+                        <p class="en">Smoking welcome</p>
+                        <p class="fr">Fumeurs bienvenus</p>
+                        <p class="de">Raucher willkommen</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <a href="https://wa.me/34649944579?text=Hola,%20estoy%20interesado%20en%20el%20apartamento%20de%20VistasAltea."
+        class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+        <img src="imagenes/logo-was.png" alt="WhatsApp" class="whatsapp-icon">
+    </a>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
+                    class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const flagSources = {
+            es: 'https://flagcdn.com/w40/es.png',
+            en: 'https://flagcdn.com/w40/gb.png',
+            fr: 'https://flagcdn.com/w40/fr.png',
+            de: 'https://flagcdn.com/w40/de.png'
+        };
+
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            localStorage.setItem('preferred-lang', lang);
+
+            const upperLang = lang.toUpperCase();
+            const btn = document.getElementById('current-lang-btn');
+            if (btn) {
+                btn.innerHTML = `
+                    <img src="${flagSources[lang]}" class="flag-img" alt="${upperLang}"> 
+                    <span>${upperLang}</span> 
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                `;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem('preferred-lang') || 'es';
+            setLanguage(savedLang);
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

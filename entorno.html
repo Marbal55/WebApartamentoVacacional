@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qué hacer en Altea | VistasAltea</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --white-off: #ffffff;
+            --sand: #f4f1ea;
+            --dark: #2c2c2c;
+            --grey: #666;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Montserrat', sans-serif;
+            --dark-blue: #1A2E40;
+            --med-blue: #2B4C6F;
+            --white: #FFFFFF;
+            --gold: #ffbc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white-off);
+        }
+
+        .es,
+        .en,
+        .fr,
+        .de {
+            display: none !important;
+        }
+
+        body[data-lang="es"] .es,
+        body[data-lang="en"] .en,
+        body[data-lang="fr"] .fr,
+        body[data-lang="de"] .de {
+            display: inline-block !important;
+        }
+
+        body[data-lang="es"] div.es,
+        body[data-lang="es"] p.es,
+        body[data-lang="es"] h1.es,
+        body[data-lang="es"] h3.es,
+        body[data-lang="es"] h2.es,
+        body[data-lang="es"] h4.es,
+        body[data-lang="es"] span.es,
+        body[data-lang="es"] ul.es {
+            display: block !important;
+        }
+
+        body[data-lang="en"] div.en,
+        body[data-lang="en"] p.en,
+        body[data-lang="en"] h1.en,
+        body[data-lang="en"] h3.en,
+        body[data-lang="en"] h2.en,
+        body[data-lang="en"] h4.en,
+        body[data-lang="en"] span.en,
+        body[data-lang="en"] ul.en {
+            display: block !important;
+        }
+
+        body[data-lang="fr"] div.fr,
+        body[data-lang="fr"] p.fr,
+        body[data-lang="fr"] h1.fr,
+        body[data-lang="fr"] h3.fr,
+        body[data-lang="fr"] h2.fr,
+        body[data-lang="fr"] h4.fr,
+        body[data-lang="fr"] span.fr,
+        body[data-lang="fr"] ul.fr {
+            display: block !important;
+        }
+
+        body[data-lang="de"] div.de,
+        body[data-lang="de"] p.de,
+        body[data-lang="de"] h1.de,
+        body[data-lang="de"] h3.de,
+        body[data-lang="de"] h2.de,
+        body[data-lang="de"] h4.de,
+        body[data-lang="de"] span.de,
+        body[data-lang="de"] ul.de {
+            display: block !important;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a.active {
+            color: var(--med-blue);
+            font-weight: 600;
+        }
+
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .lang-current {
+            padding: 8px 12px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .lang-options {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--white);
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            z-index: 2000;
+            min-width: 140px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-options div {
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .lang-options div:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .lang-dropdown:hover .lang-options {
+            display: block;
+        }
+
+        .flag-img {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .env-hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('imagenes/24.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .env-hero h1 {
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .env-container {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 25px;
+        }
+
+        .section-box {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 60px;
+            margin-bottom: 90px;
+            align-items: center;
+        }
+
+        .section-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 12px 12px 0px var(--sand);
+        }
+
+        .section-content h2 {
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            font-weight: 400;
+        }
+
+        .section-content p {
+            margin-bottom: 25px;
+            color: #555;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .rec-list {
+            list-style: none;
+        }
+
+        .rec-item {
+            background: #fff;
+            border-left: 4px solid var(--gold);
+            padding: 16px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .rec-item strong {
+            display: block;
+            color: #222;
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .rec-item span {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .cta-banner {
+            background: var(--sand);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #e2ded5;
+            margin-top: 40px;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--dark-blue);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--med-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 40px;
+            background: var(--sand);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            height: 70px;
+            z-index: 2000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+            background-color: #25d366;
+            animation: whatsapp-pulse 2s infinite;
+        }
+
+        .whatsapp-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.2);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes whatsapp-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-btn {
+                bottom: 25px;
+                right: 25px;
+                width: 62px;
+                height: 62px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .section-box {
+                grid-template-columns: 1fr !important;
+                gap: 40px;
+            }
+
+            .section-img {
+                height: 300px;
+                box-shadow: none;
+                order: -1 !important;
+            }
+
+            .navbar {
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 30px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .whatsapp-btn {
+                bottom: 25px;
+                right: 25px;
+                width: 62px;
+                height: 62px;
+            }
+        }
+    </style>
+</head>
+
+<body data-lang="es">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">VistasAltea</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">
+                        <span class="es">Inicio</span><span class="en">Home</span><span class="fr">Accueil</span><span
+                            class="de">Startseite</span>
+                    </a></li>
+                <li><a href="galeria.html">
+                        <span class="es">Galería</span><span class="en">Gallery</span><span
+                            class="fr">Galerie</span><span class="de">Galerie</span>
+                    </a></li>
+                <li><a href="apartamento.html">
+                        <span class="es">El Apartamento</span><span class="en">The Apartment</span><span
+                            class="fr">L'Appartement</span><span class="de">Die Wohnung</span>
+                    </a></li>
+                <li><a href="entorno.html" class="active">
+                        <span class="es">El Entorno</span><span class="en">The Environment</span><span
+                            class="fr">L'Environnement</span><span class="de">Die Umgebung</span>
+                    </a></li>
+                <li><a href="reserva.html">
+                        <span class="es">Reserva</span><span class="en">Booking</span><span
+                            class="fr">Réservation</span><span class="de">Buchung</span>
+                    </a></li>
+            </ul>
+
+            <div class="lang-dropdown">
+                <div class="lang-current" id="current-lang-btn">
+                    <img src="https://flagcdn.com/w40/es.png" class="flag-img" alt="ES"> <span>ES</span> <i
+                        class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                </div>
+                <div class="lang-options">
+                    <div onclick="setLanguage('es')"><img src="https://flagcdn.com/w40/es.png" class="flag-img"
+                            alt="ES"> ES</div>
+                    <div onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" class="flag-img"
+                            alt="EN"> EN</div>
+                    <div onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" class="flag-img"
+                            alt="FR"> FR</div>
+                    <div onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" class="flag-img"
+                            alt="DE"> DE</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="env-hero">
+        <h1 class="es">Guía de Altea</h1>
+        <h1 class="en">Altea Guide</h1>
+        <h1 class="fr">Guide d'Altea</h1>
+        <h1 class="de">Altea Reiseführer</h1>
+    </header>
+
+    <main class="env-container">
+
+        <div class="section-box">
+            <img src="imagenes/casco-antiguo.jpg" class="section-img" alt="Casco Antiguo Altea">
+            <div class="section-content">
+                <h2 class="es">El Casco Antiguo</h2>
+                <h2 class="en">The Old Town</h2>
+                <h2 class="fr">La Vieille Ville</h2>
+                <h2 class="de">Die Altstadt</h2>
+
+                <p class="es">Conocida como "La Cúpula del Mediterráneo", el casco antiguo es un precioso laberinto de
+                    fachadas blancas y calles empedradas con un encanto bohemio.</p>
+                <p class="en">Known as "The Dome of the Mediterranean", the old town is a beautiful labyrinth of white
+                    facades and cobblestone streets with a bohemian charm.</p>
+                <p class="fr">Connue sous le nom de "Dôme de la Méditerranée", la vieille ville est un magnifique
+                    labyrinthe de façades blanches et de rues pavées au charme bohème.</p>
+                <p class="de">Die Altstadt, bekannt als „Die Kuppel des Mittelmeers“, ist ein wunderschönes Labyrinth
+                    aus weißen Fassaden und Kopfsteinpflasterstraßen mit bohemischem Charme.</p>
+
+                <ul class="rec-list es">
+                    <li class="rec-item"><strong>Plaza de la Iglesia</strong><span>El corazón del pueblo. Llena de
+                            terrazas y un ambiente mágico al anochecer.</span></li>
+                    <li class="rec-item"><strong>Mirador de los Cronistas</strong><span>Ofrece la panorámica perfecta de
+                            la bahía de Altea y el Peñón de Ifach.</span></li>
+                    <li class="rec-item"><strong>Calle San Miguel</strong><span>La arteria principal repleta de tiendas
+                            artesanales y galerías de arte únicas.</span></li>
+                </ul>
+                <ul class="rec-list en">
+                    <li class="rec-item"><strong>Church Square</strong><span>The heart of the town. Full of terraces and
+                            a magical atmosphere at sunset.</span></li>
+                    <li class="rec-item"><strong>Cronistas Viewpoint</strong><span>Offers the perfect panoramic view of
+                            Altea bay and the Rock of Ifach.</span></li>
+                    <li class="rec-item"><strong>San Miguel Street</strong><span>The main artery full of unique craft
+                            shops and local art galleries.</span></li>
+                </ul>
+                <ul class="rec-list fr">
+                    <li class="rec-item"><strong>Place de l'Église</strong><span>Le cœur de la ville. Rempli de
+                            terrasses et doté d'une atmosphère magique au coucher du soleil.</span></li>
+                    <li class="rec-item"><strong>Belvédère des Cronistas</strong><span>Offre une vue panoramique
+                            parfaite sur la baie d'Altea et le Rocher d'Ifach.</span></li>
+                    <li class="rec-item"><strong>Rue San Miguel</strong><span>L'artère principale regorgeant de
+                            boutiques artisanales et de galeries d'art uniques.</span></li>
+                </ul>
+                <ul class="rec-list de">
+                    <li class="rec-item"><strong>Kirchenplatz</strong><span>Das Herz der Stadt. Voller Terrassen und mit
+                            einer magischen Atmosphäre bei Sonnenuntergang.</span></li>
+                    <li class="rec-item"><strong>Aussichtspunkt Cronistas</strong><span>Bietet den perfekten
+                            Panoramablick auf die Bucht von Altea und den Peñón de Ifach.</span></li>
+                    <li class="rec-item"><strong>San-Miguel-Straße</strong><span>Die Hauptader voller einzigartiger
+                            Kunsthandwerksläden und lokaler Galerien.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-box" style="grid-template-columns: 1.3fr 1fr;">
+            <div class="section-content">
+                <h2 class="es">Gastronomía Recomendada</h2>
+                <h2 class="en">Where to Eat</h2>
+                <h2 class="fr">Où Manger</h2>
+                <h2 class="de">Gastronomie-Tipps</h2>
+
+                <p class="es">Altea destaca por una oferta excepcional donde se fusionan los productos frescos del mar
+                    con la tradición arrocera mediterránea.</p>
+                <p class="en">Altea stands out for an exceptional offer where fresh seafood merges with the traditional
+                    Mediterranean rice heritage.</p>
+                <p class="fr">Altea se distingue par une offre exceptionnelle où les produits de la mer fraîchement
+                    pêchés se mêlent à la tradition du riz méditerranéen.</p>
+                <p class="de">Altea besticht durch ein außergewöhnliches Angebot, bei dem frische Meeresfrüchte mit der
+                    traditionellen mediterranen Reistradition verschmelzen.</p>
+
+                <ul class="rec-list es">
+                    <li class="rec-item"><strong>Xef Pirata</strong><span>Ubicado en el casco antiguo. Famoso por sus
+                            tapas de autor creativas y ambiente moderno.</span></li>
+                    <li class="rec-item"><strong>Restaurante El Cranc</strong><span>A pie de playa en La Olla. Un sitio
+                            mítico para degustar arroces tradicionales y pescados frescos.</span></li>
+                    <li class="rec-item"><strong>L'Oustau</strong><span>Cocina creativa internacional en un jardín
+                            idílico. Perfecto para una cena especial.</span></li>
+                </ul>
+                <ul class="rec-list en">
+                    <li class="rec-item"><strong>Xef Pirata</strong><span>Located in the old town. Famous for its
+                            creative signature tapas and modern atmosphere.</span></li>
+                    <li class="rec-item"><strong>El Cranc Restaurant</strong><span>Right on the beach in La Olla. A
+                            legendary place for traditional rice and fresh fish.</span></li>
+                    <li class="rec-item"><strong>L'Oustau</strong><span>Creative international cuisine in an idyllic
+                            garden. Perfect for a special dinner.</span></li>
+                </ul>
+                <ul class="rec-list fr">
+                    <li class="rec-item"><strong>Xef Pirata</strong><span>Situé dans la vieille ville. Célèbre pour ses
+                            tapas créatives et son ambiance moderne.</span></li>
+                    <li class="rec-item"><strong>Restaurant El Cranc</strong><span>Au bord de la plage à La Olla. Un
+                            lieu mythique pour déguster du riz traditionnel et du poisson frais.</span></li>
+                    <li class="rec-item"><strong>L'Oustau</strong><span>Cuisine internationale créative dans un jardin
+                            idyllique. Parfait pour un dîner spécial.</span></li>
+                </ul>
+                <ul class="rec-list de">
+                    <li class="rec-item"><strong>Xef Pirata</strong><span>In der Altstadt gelegen. Berühmt für seine
+                            kreativen Autoren-Tapas und die moderne Atmosphäre.</span></li>
+                    <li class="rec-item"><strong>Restaurant El Cranc</strong><span>Direkt am Strand in La Olla. Ein
+                            legendärer Ort für traditionelle Reisgerichte und frischen Fisch.</span></li>
+                    <li class="rec-item"><strong>L'Oustau</strong><span>Kreative internationale Küche in einem
+                            idyllischen Garten. Perfekt für ein besonderes Abendessen.</span></li>
+                </ul>
+            </div>
+            <img src="imagenes/gastronomia.webp" class="section-img" alt="Gastronomía Altea">
+        </div>
+
+        <div class="section-box">
+            <img src="imagenes/playa.webp" class="section-img" alt="Playas Altea">
+            <div class="section-content">
+                <h2 class="es">Playas y Naturaleza</h2>
+                <h2 class="en">Beaches & Nature</h2>
+                <h2 class="fr">Plages et Nature</h2>
+                <h2 class="de">Strände & Natur</h2>
+
+                <p class="es">Gracias a sus playas de cantos rodados, las aguas se mantienen increíblemente limpias y
+                    cristalinas, ideales para deportes y relajación.</p>
+                <p class="en">Thanks to its pebble beaches, the waters remain incredibly clean and crystal clear, ideal
+                    for water sports and relaxation.</p>
+                <p class="fr">Grâce à ses plages de galets, les eaux restent incroyablement propres et cristallines,
+                    idéales pour les sports nautiques et la détente.</p>
+                <p class="de">Dank der Kieselstrände bleibt das Wasser unglaublich sauber und kristallklar, ideal für
+                    Wassersport und Entspannung.</p>
+
+                <ul class="rec-list es">
+                    <li class="rec-item"><strong>Playa de la Olla</strong><span>Frente a la isla de la Olla. El rincón
+                            preferido para alquilar un kayak o hacer snorkel.</span></li>
+                    <li class="rec-item"><strong>Ruta del Faro de l’Albir</strong><span>Camino asfaltado y llano dentro
+                            del Parque Natural de la Serra Gelada. Ideal para pasear.</span></li>
+                    <li class="rec-item"><strong>Marina Greenwich</strong><span>El único puerto deportivo del mundo
+                            situado exactamente sobre el Meridiano 0.</span></li>
+                </ul>
+                <ul class="rec-list en">
+                    <li class="rec-item"><strong>La Olla Beach</strong><span>In front of La Olla Island. The favorite
+                            spot to rent a kayak or go snorkeling.</span></li>
+                    <li class="rec-item"><strong>Albir Lighthouse Route</strong><span>Flat paved path inside the Serra
+                            Gelada Natural Park. Ideal for walks.</span></li>
+                    <li class="rec-item"><strong>Marina Greenwich</strong><span>The only marina in the world located
+                            exactly on the Prime Meridian 0.</span></li>
+                </ul>
+                <ul class="rec-list fr">
+                    <li class="rec-item"><strong>Plage de la Olla</strong><span>Face à l'île de la Olla. Le coin idéal
+                            pour louer un kayak ou faire de la plongée.</span></li>
+                    <li class="rec-item"><strong>Route du Phare de l'Albir</strong><span>Sentier pavé et plat dans le
+                            parc naturel de la Serra Gelada. Idéal pour les promenades.</span></li>
+                    <li class="rec-item"><strong>Marina Greenwich</strong><span>Le seul port de plaisance au monde situé
+                            exactement sur le méridien de Greenwich 0.</span></li>
+                </ul>
+                <ul class="rec-list de">
+                    <li class="rec-item"><strong>Strand La Olla</strong><span>Vor der Insel La Olla. Der beliebteste Ort
+                            zum Kajakfahren oder Schnorcheln.</span></li>
+                    <li class="rec-item"><strong>Weg zum Albir-Leuchtturm</strong><span>Ebener, asphaltierter Weg im
+                            Naturpark Serra Gelada. Ideal für Spaziergänge.</span></li>
+                    <li class="rec-item"><strong>Marina Greenwich</strong><span>Der weltweit einzige Jachthafen, der
+                            exakt auf dem Nullmeridian liegt.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-banner">
+            <h2 class="es">¿Te gustaría vivir la experiencia?</h2>
+            <h2 class="en">Would you like to live the experience?</h2>
+            <h2 class="fr">Aimeriez-vous vivre l'expérience ?</h2>
+            <h2 class="de">Möchten Sie das Erlebnis live erleben?</h2>
+
+            <p class="es">Reserva tu estancia hoy mismo y empieza a planificar tus días en Altea.</p>
+            <p class="en">Book your stay today and start planning your days in Altea.</p>
+            <p class="fr">Réservez votre séjour dès aujourd'hui et commencez à planifier vos journées à Altea.</p>
+            <p class="de">Buchen Sie noch heute Ihren Aufenthalt und planen Sie Ihre Tage in Altea.</p>
+
+            <a href="reserva.html" class="cta-btn">
+                <span class="es">Reservar Ahora</span><span class="en">Book Now</span><span class="fr">Réserver
+                    Maintenant</span><span class="de">Jetzt Buchen</span>
+            </a>
+        </div>
+
+    </main>
+
+    <a href="https://wa.me/34649944579?text=Hola,%20estoy%20interesado%20en%20el%20apartamento%20de%20VistasAltea."
+        class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+        <img src="imagenes/logo-was.png" alt="WhatsApp" class="whatsapp-icon">
+    </a>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
+                    class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const flagSources = {
+            es: 'https://flagcdn.com/w40/es.png',
+            en: 'https://flagcdn.com/w40/gb.png',
+            fr: 'https://flagcdn.com/w40/fr.png',
+            de: 'https://flagcdn.com/w40/de.png'
+        };
+
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            localStorage.setItem('preferred-lang', lang);
+
+            const upperLang = lang.toUpperCase();
+            const btn = document.getElementById('current-lang-btn');
+            if (btn) {
+                btn.innerHTML = `
+                    <img src="${flagSources[lang]}" class="flag-img" alt="${upperLang}"> 
+                    <span>${upperLang}</span> 
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                `;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem('preferred-lang') || 'es';
+            setLanguage(savedLang);
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

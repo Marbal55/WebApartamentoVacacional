@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VistasAltea | Refugio Mediterráneo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --white-off: #ffffff;
+            --sand: #f4f1ea;
+            --dark: #2c2c2c;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Montserrat', sans-serif;
+            --dark-blue: #1A2E40;
+            --med-blue: #2B4C6F;
+            --light-blue: #EBF1F5;
+            --grey: #5A6B7C;
+            --white: #FFFFFF;
+            --gold: #ffbc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white-off);
+        }
+
+        .es,
+        .en,
+        .fr,
+        .de {
+            display: none !important;
+        }
+
+        body[data-lang="es"] .es {
+            display: inline-block !important;
+        }
+
+        body[data-lang="en"] .en {
+            display: inline-block !important;
+        }
+
+        body[data-lang="fr"] .fr {
+            display: inline-block !important;
+        }
+
+        body[data-lang="de"] .de {
+            display: inline-block !important;
+        }
+
+        body[data-lang="es"] div.es,
+        body[data-lang="es"] p.es,
+        body[data-lang="es"] h1.es,
+        body[data-lang="es"] h3.es {
+            display: block !important;
+        }
+
+        body[data-lang="en"] div.en,
+        body[data-lang="en"] p.en,
+        body[data-lang="en"] h1.en,
+        body[data-lang="en"] h3.en {
+            display: block !important;
+        }
+
+        body[data-lang="fr"] div.fr,
+        body[data-lang="fr"] p.fr,
+        body[data-lang="fr"] h1.fr,
+        body[data-lang="fr"] h3.fr {
+            display: block !important;
+        }
+
+        body[data-lang="de"] div.de,
+        body[data-lang="de"] p.de,
+        body[data-lang="de"] h1.de,
+        body[data-lang="de"] h3.de {
+            display: block !important;
+        }
+
+        #language-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-blue);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .splash-logo {
+            font-family: var(--serif);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .splash-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .splash-btns button {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--white);
+            padding: 12px 40px;
+            cursor: pointer;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .splash-btns button:hover {
+            background: var(--gold);
+            color: var(--dark-blue);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a.active {
+            color: var(--med-blue);
+            font-weight: 600;
+        }
+
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            padding-bottom: 8px;
+            margin-bottom: -8px;
+        }
+
+        .lang-current {
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: inherit;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .lang-dropdown:hover .lang-current {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-options {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--white);
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            z-index: 2000;
+            min-width: 140px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-options div {
+            color: #333333;
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s ease, color 0.2s ease;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .lang-options div:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .lang-dropdown:hover .lang-options {
+            display: block;
+        }
+
+        .flag-img {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('imagenes/20.jpg') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 50px;
+            background: white;
+            color: var(--dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .btn-cta:hover {
+            background: var(--med-blue);
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 25px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .serif-italic {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 2rem;
+            color: var(--grey);
+            margin-bottom: 30px;
+        }
+
+        .grid-previews {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 0 50px 80px;
+        }
+
+        .preview-card {
+            background: var(--sand);
+        }
+
+        .preview-card h3 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+            color: var(--dark);
+        }
+
+        .p-img {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .p-text {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .btn-line {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: var(--dark);
+            border-bottom: 1px solid var(--dark);
+            padding-bottom: 3px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 40px;
+            background: var(--sand);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            height: 70px;
+            z-index: 2000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+            background-color: #25d366;
+
+            animation: whatsapp-pulse 2s infinite;
+        }
+
+        .whatsapp-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.2);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes whatsapp-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-btn {
+                bottom: 25px;
+                right: 25px;
+                width: 62px;
+                height: 62px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .grid-previews {
+                padding: 0 20px 80px;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                order: 3;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 30px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+                gap: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .lang-switch {
+                order: 2;
+                margin-left: auto;
+                margin-right: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .grid-previews {
+                grid-template-columns: 1fr;
+            }
+
+            .p-img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body data-lang="es">
+
+    <div id="language-overlay">
+        <h2 class="splash-logo">VistasAltea</h2>
+        <div class="splash-btns">
+            <button onclick="selectInitialLanguage('es')">ESPAÑOL</button>
+            <button onclick="selectInitialLanguage('en')">ENGLISH</button>
+            <button onclick="selectInitialLanguage('fr')">FRANÇAIS</button>
+            <button onclick="selectInitialLanguage('de')">DEUTSCH</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">VistasAltea</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">
+                        <span class="es">Inicio</span><span class="en">Home</span><span class="fr">Accueil</span><span
+                            class="de">Startseite</span>
+                    </a></li>
+                <li><a href="galeria.html">
+                        <span class="es">Galería</span><span class="en">Gallery</span><span
+                            class="fr">Galerie</span><span class="de">Galerie</span>
+                    </a></li>
+                <li><a href="apartamento.html">
+                        <span class="es">El Apartamento</span><span class="en">The Apartment</span><span
+                            class="fr">L'Appartement</span><span class="de">Die Wohnung</span>
+                    </a></li>
+                <li><a href="entorno.html">
+                        <span class="es">El Entorno</span><span class="en">The Environment</span><span
+                            class="fr">L'Environnement</span><span class="de">Die Umgebung</span>
+                    </a></li>
+                <li><a href="reserva.html">
+                        <span class="es">Reserva</span><span class="en">Booking</span><span
+                            class="fr">Réservation</span><span class="de">Buchung</span>
+                    </a></li>
+            </ul>
+
+            <div class="lang-dropdown">
+                <div class="lang-current" id="current-lang-btn">
+                    <img src="https://flagcdn.com/w40/es.png" class="flag-img" alt="ES"> <span>ES</span> <i
+                        class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                </div>
+                <div class="lang-options">
+                    <div onclick="setLanguage('es')"><img src="https://flagcdn.com/w40/es.png" class="flag-img"> ES
+                    </div>
+                    <div onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" class="flag-img"> EN
+                    </div>
+                    <div onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" class="flag-img"> FR
+                    </div>
+                    <div onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" class="flag-img"> DE
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="es">Renueva tu energía</h1>
+            <h1 class="en">Renew your energy</h1>
+            <h1 class="fr">Renouvelez votre énergie</h1>
+            <h1 class="de">Erneuern Sie Ihre Energie</h1>
+
+            <p class="es">El descanso que tu cuerpo pide, en el lugar que tu mente imagina.</p>
+            <p class="en">The rest your body craves, in the place your mind imagines.</p>
+            <p class="fr">Le repos que votre corps réclame, à l'endroit que votre esprit imagine.</p>
+            <p class="de">Die Ruhe, die Ihr Körper braucht, an dem Ort, den Sie sich vorstellen.</p>
+
+            <a href="reserva.html" class="btn-cta es">Reserva ahora</a>
+            <a href="reserva.html" class="btn-cta en">Book now</a>
+            <a href="reserva.html" class="btn-cta fr">Réserver maintenant</a>
+            <a href="reserva.html" class="btn-cta de">Jetzt buchen</a>
+        </div>
+    </header>
+
+    <section class="container text-center intro-main">
+        <div class="es">
+            <p class="serif-italic">¿Sientes que necesitas una pausa?</p>
+            <p>A veces, lo más importante es simplemente disfrutar del silencio. En VistasAltea te ofrecemos un rincón
+                acogedor para quienes buscan descansar del ruido diario y relajarse frente al mar en un
+                apartamento cómodo y tranquilo.</p>
+        </div>
+        <div class="en">
+            <p class="serif-italic">Do you feel the need for a break?</p>
+            <p>Sometimes, the most important thing is simply enjoying the silence. At VistasAltea, we offer a
+                cozy corner for those looking to take a break from daily noise and relax by the sea in a
+                comfortable and quiet apartment.</p>
+        </div>
+        <div class="fr">
+            <p class="serif-italic">Besoin d'une pause ?</p>
+            <p>Parfois, le plus important est simplement de profiter du silence. Chez VistasAltea, nous vous proposons
+                un
+                coin douillet pour ceux qui cherchent à faire une pause dans le bruit quotidien et à se détendre face à
+                la
+                mer dans un appartement confortable et calme.</p>
+        </div>
+        <div class="de">
+            <p class="serif-italic">Fühlen Sie das Bedürfnis nach einer Pause?</p>
+            <p>Manchmal ist das Wichtigste einfach, die Stille zu genießen. Bei VistasAltea bieten wir Ihnen eine
+                gemütliche Ecke für alle, die dem täglichen Lärm entfliehen und die Ruhe des Meeres in einer
+                bequemen und ruhigen Wohnung genießen möchten.</p>
+        </div>
+    </section>
+
+    <section class="grid-previews">
+        <div class="preview-card">
+            <div class="p-img" style="background-image: url('imagenes/1.jpg');"></div>
+            <div class="p-text">
+                <h3 class="es">El Apartamento</h3>
+                <h3 class="en">The Apartment</h3>
+                <h3 class="fr">L'Appartement</h3>
+                <h3 class="de">Die Wohnung</h3>
+                <p class="es">Explora cada rincón de nuestro alojamiento con encanto y vistas al mediterráneo.</p>
+                <p class="en">Explore every corner of our charming accommodation overlooking the Mediterranean.</p>
+                <p class="fr">Explorez chaque recoin de notre charmant hébergement surplombant la Méditerranée.</p>
+                <p class="de">Entdecken Sie jeden Winkel unserer charmanten Unterkunft mit Blick auf das Mittelmeer.</p>
+                <a href="galeria.html" class="btn-line es">Ver galería</a>
+                <a href="galeria.html" class="btn-line en">View gallery</a>
+                <a href="galeria.html" class="btn-line fr">Voir la galerie</a>
+                <a href="galeria.html" class="btn-line de">Galerie ansehen</a>
+            </div>
+        </div>
+
+        <div class="preview-card">
+            <div class="p-img" style="background-image: url('imagenes/24.jpg');"></div>
+            <div class="p-text">
+                <h3 class="es">Altea y Entorno</h3>
+                <h3 class="en">Altea & Surroundings</h3>
+                <h3 class="fr">Altea et Environs</h3>
+                <h3 class="de">Altea & Umgebung</h3>
+                <p class="es">Descubre la magia del pueblo más bonito de la Costa Blanca y sus playas recónditas.</p>
+                <p class="en">Discover the magic of the most beautiful village on the Costa Blanca and its hidden
+                    beaches.</p>
+                <p class="fr">Découvrez la magie du plus beau village de la Costa Blanca et ses plages cachées.</p>
+                <p class="de">Entdecken Sie den Zauber des schönsten Dorfes an der Costa Blanca und seine versteckten
+                    Strände.</p>
+                <a href="entorno.html" class="btn-line es">Saber más</a>
+                <a href="entorno.html" class="btn-line en">Learn more</a>
+                <a href="entorno.html" class="btn-line fr">En savoir plus</a>
+                <a href="entorno.html" class="btn-line de">Mehr erfahren</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
+                    class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34649944579?text=Hola,%20estoy%20interesado%20en%20el%20apartamento%20de%20VistasAltea."
+        class="whatsapp-btn" target="_blank" rel="noopener noreferrer" title="Contactar por WhatsApp">
+        <img src="imagenes/logo-was.png" alt="WhatsApp" class="whatsapp-icon">
+    </a>
+
+    <script>
+        const flagSources = {
+            es: 'https://flagcdn.com/w40/es.png',
+            en: 'https://flagcdn.com/w40/gb.png',
+            fr: 'https://flagcdn.com/w40/fr.png',
+            de: 'https://flagcdn.com/w40/de.png'
+        };
+
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            localStorage.setItem('preferred-lang', lang);
+
+            const upperLang = lang.toUpperCase();
+            const btn = document.getElementById('current-lang-btn');
+            if (btn) {
+                btn.innerHTML = `
+                    <img src="${flagSources[lang]}" class="flag-img" alt="${upperLang}"> 
+                    <span>${upperLang}</span> 
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                `;
+            }
+        }
+
+        function selectInitialLanguage(lang) {
+            setLanguage(lang);
+            const overlay = document.getElementById('language-overlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem('preferred-lang');
+            const overlay = document.getElementById('language-overlay');
+
+            if (savedLang) {
+                setLanguage(savedLang);
+                if (overlay) overlay.style.display = 'none';
+            } else {
+                if (overlay) overlay.style.display = 'flex';
+            }
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
