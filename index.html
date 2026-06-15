@@ -485,6 +485,15 @@
 </head>
 
 <body data-lang="es">
+        <div id="cookie-banner" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; justify-content:center; align-items:center;">
+    <div style="background:white; color:#333; padding:40px; border-radius:10px; max-width:500px; text-align:center;">
+        <h2>¿Cookies?</h2>
+        <p>Utilizamos cookies propias y de terceros para gestionar la web, analizar visitas y mostrarte el mapa de ubicación. Por favor, decide si aceptas su uso.</p>
+        <p><a href="politica-cookies.html" style="color:#2B4C6F; font-weight:bold;">Ver Política de Cookies detallada</a></p>
+        <button onclick="acceptCookies()" style="padding:10px 25px; margin:10px; cursor:pointer; background:#2B4C6F; color:white; border:none;">Aceptar todas</button>
+        <button onclick="rejectCookies()" style="padding:10px 25px; margin:10px; cursor:pointer; background:#ccc; border:none;">Rechazar no esenciales</button>
+    </div>
+</div>
 
     <div id="language-overlay">
         <h2 class="splash-logo">VistasAltea</h2>
@@ -637,6 +646,8 @@
         <div class="footer-bottom">
             <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
                     class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+                    <a href="privacidad.html">Política de Privacidad</a> | 
+        <a href="politica-cookies.html">Política de Cookies</a>
         </div>
     </footer>
 
@@ -691,6 +702,24 @@
         mobileMenu.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
+       function acceptCookies() {
+        localStorage.setItem('cookies-consent', 'accepted');
+        document.getElementById('cookie-banner').style.display = 'none'; // Esto lo oculta
+        location.reload(); 
+    }
+
+    function rejectCookies() {
+        localStorage.setItem('cookies-consent', 'rejected');
+        document.getElementById('cookie-banner').style.display = 'none'; // Esto lo oculta
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const consent = localStorage.getItem('cookies-consent');
+        // Si NO hay consentimiento, mostramos el banner como FLEX
+        if (!consent) {
+            document.getElementById('cookie-banner').style.display = 'flex';
+        }
+    });
     </script>
 </body>
 

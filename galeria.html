@@ -202,6 +202,7 @@
         }
 
         .gallery-item {
+            background-color: #f0f0f0;
             height: 450px;
             background-size: cover;
             background-position: center;
@@ -502,6 +503,8 @@
         <div class="footer-bottom">
             <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
                     class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
+                    <a href="privacidad.html">Política de Privacidad</a> | 
+        <a href="politica-cookies.html">Política de Cookies</a>
         </div>
     </footer>
 
@@ -511,71 +514,90 @@
     </a>
 
     <script>
-        const galleryContainer = document.getElementById('gallery-container');
-        const totalImages = 24;
-        const images = [];
+    const galleryContainer = document.getElementById('gallery-container');
+    const totalImages = 24;
+    const images = [];
 
-        for (let i = 1; i <= totalImages; i++) {
-            const imgSrc = `imagenes/${i}.jpg`;
-            images.push(imgSrc);
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.style.backgroundImage = `url('${imgSrc}')`;
-            item.setAttribute('onclick', `openLightbox(${i - 1})`);
-            item.innerHTML = '<div class="zoom-overlay"><i class="fas fa-search-plus"></i></div>';
-            galleryContainer.appendChild(item);
-        }
-
-        let currentIndex = 0;
-        function updateLightboxComponents() {
-            const currentImgPath = images[currentIndex];
-            document.getElementById('lightbox-img').src = currentImgPath;
-            document.getElementById('lightbox-bg-blur').style.backgroundImage = `url('${currentImgPath}')`;
-        }
-
-        function openLightbox(index) {
-            currentIndex = index;
-            updateLightboxComponents();
-            document.getElementById('lightbox').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        function changeImage(step) {
-            currentIndex += step;
-            if (currentIndex >= images.length) currentIndex = 0;
-            if (currentIndex < 0) currentIndex = images.length - 1;
-            updateLightboxComponents();
-        }
-
-        const flagSources = {
-            es: 'https://flagcdn.com/w40/es.png',
-            en: 'https://flagcdn.com/w40/gb.png',
-            fr: 'https://flagcdn.com/w40/fr.png',
-            de: 'https://flagcdn.com/w40/de.png'
-        };
-
-        function setLanguage(lang) {
-            document.body.setAttribute('data-lang', lang);
-            localStorage.setItem('preferred-lang', lang);
-            const btn = document.getElementById('current-lang-btn');
-            if (btn) {
-                btn.innerHTML = `<img src="${flagSources[lang]}" class="flag-img"> <span>${lang.toUpperCase()}</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>`;
+    // Creamos el "Observador" para el Lazy Loading de fondos CSS
+    const lazyImageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const item = entry.target;
+                const src = item.getAttribute('data-src');
+                item.style.backgroundImage = `url('${src}')`; // Descarga la imagen SOLO cuando se ve en pantalla
+                observer.unobserve(item); // Deja de vigilarla una vez cargada
             }
+        });
+    });
+
+    for (let i = 1; i <= totalImages; i++) {
+        const imgSrc = `imagenes/${i}.jpg`;
+        images.push(imgSrc);
+        
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        
+        // Guardamos la ruta pero NO la cargamos todavía
+        item.setAttribute('data-src', imgSrc); 
+        item.setAttribute('onclick', `openLightbox(${i - 1})`);
+        item.innerHTML = '<div class="zoom-overlay"><i class="fas fa-search-plus"></i></div>';
+        
+        galleryContainer.appendChild(item);
+        
+        // Le decimos al observador que vigile este elemento
+        lazyImageObserver.observe(item);
+    }
+
+    let currentIndex = 0;
+    function updateLightboxComponents() {
+        const currentImgPath = images[currentIndex];
+        document.getElementById('lightbox-img').src = currentImgPath;
+        document.getElementById('lightbox-bg-blur').style.backgroundImage = `url('${currentImgPath}')`;
+    }
+
+    function openLightbox(index) {
+        currentIndex = index;
+        updateLightboxComponents();
+        document.getElementById('lightbox').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function changeImage(step) {
+        currentIndex += step;
+        if (currentIndex >= images.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = images.length - 1;
+        updateLightboxComponents();
+    }
+
+    const flagSources = {
+        es: 'https://flagcdn.com/w40/es.png',
+        en: 'https://flagcdn.com/w40/gb.png',
+        fr: 'https://flagcdn.com/w40/fr.png',
+        de: 'https://flagcdn.com/w40/de.png'
+    };
+
+    function setLanguage(lang) {
+        document.body.setAttribute('data-lang', lang);
+        localStorage.setItem('preferred-lang', lang);
+        const btn = document.getElementById('current-lang-btn');
+        if (btn) {
+            btn.innerHTML = `<img src="${flagSources[lang]}" class="flag-img"> <span>${lang.toUpperCase()}</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i>`;
         }
+    }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            setLanguage(localStorage.getItem('preferred-lang') || 'es');
-        });
+    document.addEventListener("DOMContentLoaded", () => {
+        setLanguage(localStorage.getItem('preferred-lang') || 'es');
+    });
 
-        document.getElementById('mobile-menu').addEventListener('click', () => {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
-    </script>
+    document.getElementById('mobile-menu').addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+</script>
 </body>
 
 </html>
