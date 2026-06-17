@@ -485,15 +485,20 @@
 </head>
 
 <body data-lang="es">
-        <div id="cookie-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; background:rgba(255, 255, 255, 0.95); z-index:99999; border-top: 1px solid #ccc; padding: 20px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display:flex; justify-content:center; align-items:center; gap: 20px; flex-wrap: wrap;">
-    <div style="max-width: 800px; text-align: center;">
-        <p style="margin-bottom: 10px; color: #333;">Utilizamos cookies propias y de terceros para gestionar la web y mejorar tu experiencia. 
-            <a href="politica-cookies.html" style="color:#2B4C6F; font-weight:bold; text-decoration: underline;">Ver política</a>
-        </p>
-        <button onclick="acceptCookies()" style="padding:10px 20px; cursor:pointer; background:#2B4C6F; color:white; border:none; border-radius:4px;">Aceptar</button>
-        <button onclick="rejectCookies()" style="padding:10px 20px; cursor:pointer; background:#ccc; border:none; border-radius:4px;">Rechazar</button>
+    <div id="cookie-banner"
+        style="display:none; position:fixed; bottom:0; left:0; width:100%; background:rgba(255, 255, 255, 0.95); z-index:99999; border-top: 1px solid #ccc; padding: 20px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display:flex; justify-content:center; align-items:center; gap: 20px; flex-wrap: wrap;">
+        <div style="max-width: 800px; text-align: center;">
+            <p style="margin-bottom: 10px; color: #333;">Utilizamos cookies propias y de terceros para gestionar la web
+                y mejorar tu experiencia.
+                <a href="politica-cookies.html" style="color:#2B4C6F; font-weight:bold; text-decoration: underline;">Ver
+                    política</a>
+            </p>
+            <button onclick="acceptCookies()"
+                style="padding:10px 20px; cursor:pointer; background:#2B4C6F; color:white; border:none; border-radius:4px;">Aceptar</button>
+            <button onclick="rejectCookies()"
+                style="padding:10px 20px; cursor:pointer; background:#ccc; border:none; border-radius:4px;">Rechazar</button>
+        </div>
     </div>
-</div>
 
     <div id="language-overlay">
         <h2 class="splash-logo">VistasAltea</h2>
@@ -646,8 +651,8 @@
         <div class="footer-bottom">
             <p>© 2026 VistasAltea. <br><span class="es">Privacidad</span><span class="en">Privacy</span><span
                     class="fr">Confidentialité</span><span class="de">Datenschutz</span></p>
-                    <a href="privacidad.html">Política de Privacidad</a> | 
-        <a href="politica-cookies.html">Política de Cookies</a>
+            <a href="privacidad.html">Política de Privacidad</a> |
+            <a href="politica-cookies.html">Política de Cookies</a>
         </div>
     </footer>
 
@@ -702,24 +707,40 @@
         mobileMenu.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-       function acceptCookies() {
-        localStorage.setItem('cookies-consent', 'accepted');
-        document.getElementById('cookie-banner').style.display = 'none'; // Esto lo oculta
-        location.reload(); 
-    }
-
-    function rejectCookies() {
-        localStorage.setItem('cookies-consent', 'rejected');
-        document.getElementById('cookie-banner').style.display = 'none'; // Esto lo oculta
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        const consent = localStorage.getItem('cookies-consent');
-        // Si NO hay consentimiento, mostramos el banner como FLEX
-        if (!consent) {
-            document.getElementById('cookie-banner').style.display = 'flex';
+        // --- FUNCIONES DE COOKIES ---
+        function acceptCookies() {
+            localStorage.setItem('cookies-consent', 'accepted');
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.style.display = 'none';
         }
-    });
+
+        function rejectCookies() {
+            localStorage.setItem('cookies-consent', 'rejected');
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // --- INICIALIZACIÓN UNIFICADA ---
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Lógica de Idioma
+            const savedLang = localStorage.getItem('preferred-lang');
+            const overlay = document.getElementById('language-overlay');
+            if (savedLang) {
+                setLanguage(savedLang);
+                if (overlay) overlay.style.display = 'none';
+            } else if (overlay) {
+                overlay.style.display = 'flex';
+            }
+
+            // 2. Lógica de Cookies
+            const consent = localStorage.getItem('cookies-consent');
+            const banner = document.getElementById('cookie-banner');
+            if (banner) {
+                // Si ya hay una decisión (aceptada o rechazada), ocultamos. Si es null, mostramos.
+                banner.style.display = consent ? 'none' : 'flex';
+            }
+        });
+
     </script>
 </body>
 
